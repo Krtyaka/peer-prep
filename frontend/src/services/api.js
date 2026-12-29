@@ -1,11 +1,11 @@
 const configuredApiUrl = import.meta.env.VITE_API_BASE_URL?.trim();
-const API_BASE_URL = configuredApiUrl
-  ? (configuredApiUrl.startsWith("http://") || configuredApiUrl.startsWith("https://")
-      ? configuredApiUrl.replace(/\\/$/, "")
-      : `https://${configuredApiUrl.replace(/\\/$/, "")}`)
-  : "http://127.0.0.1:8000";
 
-const TOKEN_KEY = "peerprep_access_token";
+const API_BASE_URL = configuredApiUrl
+  ? configuredApiUrl.startsWith("http://") ||
+    configuredApiUrl.startsWith("https://")
+    ? configuredApiUrl.replace(/\/$/, "")
+    : `https://${configuredApiUrl.replace(/\/$/, "")}`
+  : "http://127.0.0.1:8000";
 
 // ======================================================
 // TOKEN MANAGEMENT
@@ -366,7 +366,6 @@ export function recordPreparationActivity(payload) {
   });
 }
 
-
 // ======================================================
 // PERSISTENT NOTIFICATIONS
 // ======================================================
@@ -376,7 +375,9 @@ export function listNotifications() {
 }
 
 export function markNotificationRead(notificationId) {
-  return apiRequest(`/api/notifications/${notificationId}/read`, { method: "POST" });
+  return apiRequest(`/api/notifications/${notificationId}/read`, {
+    method: "POST",
+  });
 }
 
 export function markAllNotificationsRead() {
