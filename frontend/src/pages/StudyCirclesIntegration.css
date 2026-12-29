@@ -1,0 +1,28 @@
+.circle-session-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding-top: 8px;
+  margin-top: 5px;
+  border-top: 1px solid var(--line);
+}
+.circle-session-item:first-of-type {
+  border-top: 0;
+  padding-top: 2px;
+}
+.circle-session-item small {
+  flex-wrap: wrap;
+}
+.circle-session-complete,
+.circle-session-upcoming {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 600;
+}
+.circle-session-upcoming {
+  color: var(--muted);
+}

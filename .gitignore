@@ -1,0 +1,29 @@
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Python virtual environments and caches
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local environment files (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Local SQLite databases and backups (never commit user data)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-journal
+*.bak
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db

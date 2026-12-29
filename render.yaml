@@ -1,0 +1,39 @@
+services:
+  # FastAPI backend
+  - type: web
+    name: peerprep-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_NAME
+        value: PeerPrep API
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        value: sqlite:///./peerprep.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ACCESS_TOKEN_MINUTES
+        value: "60"
+
+  # React + Vite frontend
+  - type: web
+    name: peerprep-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: peerprep-api
+          property: host
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
