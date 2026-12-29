@@ -7,6 +7,8 @@ const API_BASE_URL = configuredApiUrl
     : `https://${configuredApiUrl.replace(/\/$/, "")}`
   : "http://127.0.0.1:8000";
 
+const TOKEN_KEY = "peerprep_access_token";
+
 // ======================================================
 // TOKEN MANAGEMENT
 // ======================================================
