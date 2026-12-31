@@ -48,6 +48,11 @@ with engine.begin() as connection:
     if columns or inspect(connection).has_table("student_profiles"):
         connection.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS ix_student_profiles_student_id ON student_profiles (student_id)"))
 
+# Restore the four standard student accounts and their profiles whenever the
+# backend starts. This is additive and does not delete or reset other students.
+from app.seed_accounts import seed_accounts_on_startup
+seed_accounts_on_startup()
+
 app.include_router(health_router, prefix="/api")
 app.include_router(auth_router, prefix="/api")
 app.include_router(students_router, prefix="/api")
